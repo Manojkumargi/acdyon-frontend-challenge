@@ -10,11 +10,26 @@ import {
 import "./App.css";
 
 function App() {
+  const scrollToSection = (id) => {
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
+  const handleDemoAction = (message) => {
+    alert(message);
+  };
+
   return (
     <div className="app">
       {/* NAVBAR */}
       <nav className="navbar">
-        <div className="logo">
+        <div
+          className="logo"
+          onClick={() => scrollToSection("home")}
+          style={{ cursor: "pointer" }}
+        >
           <div className="logo-icon">
             <Sparkles size={18} />
           </div>
@@ -29,8 +44,21 @@ function App() {
         </div>
 
         <div className="nav-actions">
-          <button className="signin">Sign in</button>
-          <button className="nav-cta">
+          <button
+            className="signin"
+            onClick={() =>
+              handleDemoAction(
+                "Sign in is available in the full AIFlow platform."
+              )
+            }
+          >
+            Sign in
+          </button>
+
+          <button
+            className="nav-cta"
+            onClick={() => scrollToSection("pricing")}
+          >
             Get started <ArrowRight size={16} />
           </button>
         </div>
@@ -38,7 +66,7 @@ function App() {
 
       {/* HERO */}
       <main>
-        <section className="hero">
+        <section className="hero" id="home">
           <div className="hero-content">
             <div className="badge">
               <Sparkles size={14} />
@@ -56,11 +84,17 @@ function App() {
             </p>
 
             <div className="hero-buttons">
-              <button className="primary-btn">
+              <button
+                className="primary-btn"
+                onClick={() => scrollToSection("product")}
+              >
                 Start building <ArrowRight size={18} />
               </button>
 
-              <button className="secondary-btn">
+              <button
+                className="secondary-btn"
+                onClick={() => scrollToSection("solutions")}
+              >
                 <Play size={16} />
                 See how it works
               </button>
@@ -73,7 +107,7 @@ function App() {
           </div>
 
           {/* PRODUCT DASHBOARD */}
-          <div className="dashboard-wrapper">
+          <div className="dashboard-wrapper" id="solutions">
             <div className="dashboard">
               <div className="dashboard-top">
                 <div>
@@ -178,7 +212,7 @@ function App() {
           </div>
 
           <div className="feature-grid">
-            <div className="feature-card">
+            <div className="feature-card" id="automation">
               <div className="feature-icon purple-bg">
                 <Zap size={22} />
               </div>
@@ -190,12 +224,12 @@ function App() {
                 tools and eliminate repetitive work.
               </p>
 
-              <a href="#product">
+              <a href="#automation">
                 Explore automation <ArrowRight size={15} />
               </a>
             </div>
 
-            <div className="feature-card">
+            <div className="feature-card" id="ai">
               <div className="feature-icon blue-bg">
                 <Brain size={22} />
               </div>
@@ -207,12 +241,12 @@ function App() {
                 repetitive tasks while your team focuses on what matters.
               </p>
 
-              <a href="#product">
+              <a href="#ai">
                 Explore AI <ArrowRight size={15} />
               </a>
             </div>
 
-            <div className="feature-card">
+            <div className="feature-card" id="analytics">
               <div className="feature-icon green-bg">
                 <BarChart3 size={22} />
               </div>
@@ -224,7 +258,7 @@ function App() {
                 save time and improve efficiency.
               </p>
 
-              <a href="#product">
+              <a href="#analytics">
                 View analytics <ArrowRight size={15} />
               </a>
             </div>
@@ -232,7 +266,7 @@ function App() {
         </section>
 
         {/* CTA */}
-        <section className="bottom-cta">
+        <section className="bottom-cta" id="pricing">
           <div className="cta-content">
             <div className="mini-badge">START AUTOMATING</div>
 
@@ -240,7 +274,14 @@ function App() {
 
             <p>Start building intelligent workflows today.</p>
 
-            <button className="primary-btn">
+            <button
+              className="primary-btn"
+              onClick={() =>
+                handleDemoAction(
+                  "Welcome to AIFlow! Your workflow workspace is ready to build."
+                )
+              }
+            >
               Get started free <ArrowRight size={18} />
             </button>
           </div>
@@ -248,8 +289,12 @@ function App() {
       </main>
 
       {/* FOOTER */}
-      <footer>
-        <div className="logo">
+      <footer id="resources">
+        <div
+          className="logo"
+          onClick={() => scrollToSection("home")}
+          style={{ cursor: "pointer" }}
+        >
           <div className="logo-icon">
             <Sparkles size={18} />
           </div>
